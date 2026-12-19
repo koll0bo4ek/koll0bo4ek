@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 · koll0bo4ek.lol</title>
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+      background: linear-gradient(#03050d, #0d1633 70%, #18234a);
+      color: #eef3ff; font-family: 'Roboto Mono', monospace; text-align: center;
+      overflow: hidden;
+    }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; z-index: 0; }
+    .drift {
+      position: fixed; left: 0; right: 0; bottom: 0; height: 16vh; z-index: 1;
+      background: #dfe8f8;
+      border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+      box-shadow: 0 -2px 0 #f3f8ff;
+    }
+    main { position: relative; z-index: 2; padding: 1rem; }
+    h1 {
+      font-size: clamp(4rem, 18vw, 8rem); font-weight: 600; line-height: 1;
+      letter-spacing: .05em;
+      background: linear-gradient(90deg, #e63946, #ffd25e);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 0 40px rgba(255,210,94,.15);
+    }
+    p { color: #7d8aa6; font-size: .8rem; margin-top: .8rem; }
+    code { color: #ffd25e; }
+    a {
+      display: inline-block; margin-top: 1.6rem;
+      padding: 10px 26px;
+      color: #fff; text-decoration: none; letter-spacing: .12em; font-size: .85rem;
+      border: 2px solid #fff;
+      transition: background .2s, color .2s, transform .15s;
+    }
+    a:hover, a:focus-visible { background: #fff; color: #b51f30; transform: scale(1.04); outline: none; }
+  </style>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="drift" aria-hidden="true"></div>
+  <main>
+    <h1>404</h1>
+    <p>страница потерялась в сугробе ❄</p>
+    <p><code>"404: page not found, but snow is"</code></p>
+    <a href="/">НА ГЛАВНУЮ</a>
+  </main>
+
+  <script>
+    // простой пиксельный снег (та же идея, что и на главной, только короче)
+    const c = document.getElementById('snow'), x = c.getContext('2d');
+    let W, H, flakes;
+    function size() {
+      W = c.width = Math.ceil(innerWidth / 4); H = c.height = Math.ceil(innerHeight / 4);
+      flakes = Array.from({ length: Math.round(W * H / 60) }, () => ({
+        x: Math.random() * W, y: Math.random() * H, v: .15 + Math.random() * .35, p: Math.random() * 6.3,
+      }));
+    }
+    size(); addEventListener('resize', size);
+    (function loop(t) {
+      x.clearRect(0, 0, W, H);
+      x.fillStyle = '#fff';
+      for (const f of flakes) {
+        f.y += f.v; f.x += Math.sin(t / 1000 + f.p) * .1;
+        if (f.y > H) { f.y = -1; f.x = Math.random() * W; }
+        x.globalAlpha = .4 + f.v; x.fillRect(f.x | 0, f.y | 0, 1, 1);
+      }
+      requestAnimationFrame(loop);
+    })(0);
+  </script>
+</body>
+</html>
